@@ -6,6 +6,7 @@ const DEMO_PORTAL_ID = "48034556";
 const DEMO_FORM_ID = "8230a5c9-edf7-492e-ae14-b9246a6206d5";
 // Hands the request from /demo/ to /demo/thanks/: one tab, gone when it closes.
 const DEMO_LEAD_KEY = "plakar-demo-lead";
+const DEMO_MIN_FILL_MS = 2000;
 
 // The page whose "Book a demo" button led here, from ?from= (see
 // layouts/partials/demo-url.html). Only a path on this site is kept.
@@ -14,14 +15,25 @@ function demoSourcePage(search) {
   return from.startsWith("/") && !from.startsWith("//") ? from : "(none)";
 }
 
+// A bot rather than a person: it filled the honeypot, sent the form faster
+// than anyone types, or put markup or a link in a name.
+function demoIsBot({ favorite_color, first_name, last_name }, elapsedMs) {
+  return (
+    Boolean(favorite_color) ||
+    elapsedMs < DEMO_MIN_FILL_MS ||
+    /[<>]|:\/\/|www\./i.test(`${first_name} ${last_name}`)
+  );
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("demo-request-form");
   if (!form) return;
+  const loadedAt = Date.now();
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const data = Object.fromEntries(new FormData(form));
+    const { favorite_color, ...data } = Object.fromEntries(new FormData(form));
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(data.email || "")) {
@@ -30,6 +42,12 @@ document.addEventListener("DOMContentLoaded", () => {
         message: "Please enter a valid email address.",
         type: "error",
       });
+      return;
+    }
+
+    // Same thank-you page, but nothing reaches HubSpot or the dataLayer.
+    if (demoIsBot({ ...data, favorite_color }, Date.now() - loadedAt)) {
+      window.location.assign(form.dataset.thanks);
       return;
     }
 

@@ -62,6 +62,11 @@
             <textarea name="context" required placeholder="What do you need to protect?" aria-label="What do you need to protect?" class="w-full border border-ui-neutral-300 rounded-lg p-3 text-sm bg-ui-white text-ui-neutral-900 placeholder-ui-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-primary-400 md:col-span-2 h-28 resize-none"></textarea>
           </div>
 
+          <!-- Honeypot: off screen, so only bots fill it. A name no autofill knows. -->
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="favorite_color" tabindex="-1" autocomplete="off"></label>
+          </div>
+
           <p class="text-xs text-ui-neutral-500">
             By submitting this form you agree to our
             <a href="/legal/privacy-policy/" class="text-ui-primary-600 hover:underline">Privacy Policy</a>.
