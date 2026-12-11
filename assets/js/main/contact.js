@@ -48,6 +48,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!res.ok) throw new Error("Submission failed");
 
+      // subject lets GA4 tell sales leads from support requests.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "generate_lead",
+        form: "contact",
+        source_page: window.location.pathname,
+        subject: data.subject || "(none)",
+      });
+
       window.addToast({
         title: "Message sent!",
         message: "We'll get back to you within 24 business hours.",
