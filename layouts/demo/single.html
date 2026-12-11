@@ -1,0 +1,31 @@
+{{ define "main" }}
+
+{{ $alan := site.GetPage "/customers/alan" }}
+
+<section class="section-light-2 grid-background pt-38 lg:pt-54" data-pagefind-ignore="all">
+  <div class="bg-gradient-section-light-1 pb-14 lg:pb-28">
+    <div id="demo-thanks" class="max-w-200 mx-auto px-4 flex flex-col items-center text-center gap-6">
+      <span class="w-12 h-12 text-ui-primary-500">{{ partial "icon.html" "ri/mail-line" }}</span>
+      <h1 class="text-4xl lg:text-6xl font-medium text-ui-neutral-900 leading-tight">
+        Thanks, we've <span class="text-ui-primary-500">got it</span>
+      </h1>
+      <p class="text-ui-neutral-600 text-lg lg:text-xl max-w-xl">
+        Someone from the Plakar team will reply by email. We typically respond within 24 business hours.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-center mt-4">
+        {{ with $alan }}
+          {{ partial "components/buttons/base-button.html" (dict
+            "label" "How Alan protects 20 TB" "labelShort" "Read the Alan story" "href" .RelPermalink "icon" "ri/book-open-line"
+          ) }}
+        {{ end }}
+        {{ partial "components/buttons/base-button.html" (dict
+          "label" "Start free" "labelShort" "Start free" "href" "/docs/control-plane/intro/installation/" "icon" "ri/flashlight-line"
+          "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
+        ) }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

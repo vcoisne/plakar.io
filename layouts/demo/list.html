@@ -1,0 +1,132 @@
+{{ define "main" }}
+
+{{ $thanks := .GetPage "thanks" }}
+{{ $alan := site.GetPage "/customers/alan" }}
+{{ $integrations := len (where site.RegularPages "Section" "integrations") }}
+
+<!-- Hero and form -->
+<section class="section-light-2 grid-background pt-38 lg:pt-54">
+  <div class="bg-gradient-section-light-1 pb-14 lg:pb-28">
+    <div class="max-w-350 mx-auto px-4 flex flex-col lg:flex-row lg:px-18 gap-12">
+
+      <div class="lg:w-1/2 flex flex-col gap-8">
+        <div class="flex flex-col gap-4">
+          <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Book a demo</p>
+          <h1 class="text-4xl lg:text-6xl font-medium text-ui-neutral-900 leading-tight">
+            Sleep through the next <span class="text-ui-primary-500">incident</span>
+          </h1>
+          <p class="text-ui-neutral-600 text-lg lg:text-xl max-w-xl">
+            Tell us what you can't afford to lose. We'll show you how Plakar backs it up, and how fast you get it back.
+          </p>
+        </div>
+
+        <ol class="flex flex-col gap-6">
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 shrink-0 rounded-full bg-ui-primary-50 text-ui-primary-600 font-semibold flex items-center justify-center">1</span>
+            <div>
+              <h2 class="font-semibold text-ui-neutral-900">Tell us what you protect</h2>
+              <p class="text-sm text-ui-neutral-600">Databases, buckets, VMs, SaaS: a few lines are enough.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 shrink-0 rounded-full bg-ui-primary-50 text-ui-primary-600 font-semibold flex items-center justify-center">2</span>
+            <div>
+              <h2 class="font-semibold text-ui-neutral-900">We get back to you</h2>
+              <p class="text-sm text-ui-neutral-600">We typically respond within 24 business hours.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 shrink-0 rounded-full bg-ui-primary-50 text-ui-primary-600 font-semibold flex items-center justify-center">3</span>
+            <div>
+              <h2 class="font-semibold text-ui-neutral-900">See it on your stack</h2>
+              <p class="text-sm text-ui-neutral-600">A call with the Plakar team about your setup and how you would recover.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lg:w-1/2 bg-ui-white border border-ui-neutral-200 rounded-2xl shadow-sm overflow-hidden self-start w-full">
+        <div class="bg-primary-600 px-6 py-5">
+          <h2 class="text-white font-semibold flex items-center gap-3">
+            <span class="w-6 h-6">{{ partial "icon.html" "ri/calendar-event-line" }}</span>
+            Book your demo
+          </h2>
+          <p class="text-white opacity-80 mt-1">Four short fields.</p>
+        </div>
+
+        <form id="demo-request-form" data-thanks="{{ $thanks.RelPermalink }}" class="px-6 py-8 flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="first_name" placeholder="First Name" autocomplete="given-name" required aria-label="First name" class="w-full border border-ui-neutral-300 rounded-lg p-3 text-sm bg-ui-white text-ui-neutral-900 placeholder-ui-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-primary-400">
+            <input type="text" name="last_name" placeholder="Last Name" autocomplete="family-name" required aria-label="Last name" class="w-full border border-ui-neutral-300 rounded-lg p-3 text-sm bg-ui-white text-ui-neutral-900 placeholder-ui-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-primary-400">
+            <input type="email" name="email" placeholder="Work email" autocomplete="email" required aria-label="Work email" class="w-full border border-ui-neutral-300 rounded-lg p-3 text-sm bg-ui-white text-ui-neutral-900 placeholder-ui-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-primary-400 md:col-span-2">
+            <textarea name="context" required placeholder="What do you need to protect?" aria-label="What do you need to protect?" class="w-full border border-ui-neutral-300 rounded-lg p-3 text-sm bg-ui-white text-ui-neutral-900 placeholder-ui-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-primary-400 md:col-span-2 h-28 resize-none"></textarea>
+          </div>
+
+          <p class="text-xs text-ui-neutral-500">
+            By submitting this form you agree to our
+            <a href="/legal/privacy-policy/" class="text-ui-primary-600 hover:underline">Privacy Policy</a>.
+          </p>
+
+          <div class="flex justify-end">
+            <button type="submit" class="bg-primary-500 hover:bg-primary-600 disabled:opacity-60 text-white px-6 py-2 rounded-lg font-medium transition">
+              Book my demo
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Proof -->
+<section class="section-light-1 py-14 lg:py-28 border-t border-ui-neutral-200">
+  <div class="max-w-350 mx-auto px-4 lg:px-18 flex flex-col gap-10">
+    {{ with $alan }}
+      <div class="bg-ui-white border border-ui-neutral-200 rounded-2xl shadow-sm p-6 lg:p-10 flex flex-col gap-8">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
+          <div class="flex flex-col gap-3 max-w-3xl">
+            {{ with .Params.logo }}
+              {{ with resources.Get . }}
+                {{ partial "components/image.html" (dict "resource" . "alt" $alan.Params.customer "widths" (slice 120 240) "class" "h-8 w-auto self-start") }}
+              {{ end }}
+            {{ end }}
+            <h2 class="text-2xl lg:text-4xl font-medium text-ui-neutral-900">{{ .Title }}</h2>
+          </div>
+          <a href="{{ .RelPermalink }}" class="text-ui-primary-600 font-medium hover:underline shrink-0">Read the story</a>
+        </div>
+        {{ with .Params.stats }}
+          <dl class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {{ range . }}
+              <div class="flex flex-col-reverse gap-2">
+                <dt class="text-ui-neutral-600 text-sm">{{ .label }}</dt>
+                <dd class="font-medium text-3xl text-ui-primary-500">{{ .value }}</dd>
+              </div>
+            {{ end }}
+          </dl>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {{ with site.Params.github.plakar }}
+        <a href="{{ . }}" target="_blank" class="bg-ui-white border border-ui-neutral-200 rounded-2xl p-6 flex items-center gap-4 hover:border-ui-primary-300 transition-colors">
+          <span class="w-10 h-10 shrink-0 text-ui-primary-500">{{ partial "icon.html" "ri/github-fill" }}</span>
+          <div>
+            <p class="font-semibold text-ui-neutral-900">Open source</p>
+            <p class="text-sm text-ui-neutral-600">Read every line of Plakar on GitHub.</p>
+          </div>
+        </a>
+      {{ end }}
+      <a href="{{ (site.GetPage "/integrations").RelPermalink }}" class="bg-ui-white border border-ui-neutral-200 rounded-2xl p-6 flex items-center gap-4 hover:border-ui-primary-300 transition-colors">
+        <span class="w-10 h-10 shrink-0 text-ui-primary-500">{{ partial "icon.html" "ri/plug-line" }}</span>
+        <div>
+          <p class="font-semibold text-ui-neutral-900">{{ $integrations }} integrations</p>
+          <p class="text-sm text-ui-neutral-600">Databases, object stores, SaaS and more.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ end }}
