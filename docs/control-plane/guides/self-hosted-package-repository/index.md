@@ -67,8 +67,8 @@ server.
 
 Unlike the releases repository, the integrations repository is configured in
 Plakar Control Plane rather than in the appliance user-data. Open the
-[settings](../../operations/control-plane-settings) and enter the URL of the server
-hosting the mirrored files in the package repository field, for example
+[settings](../../operations/control-plane-settings) and enter the URL of the
+server hosting the mirrored files in the package repository field, for example
 `https://dist.corp.example/integrations`.
 
 The URL must point to the root of the repository, where
@@ -129,6 +129,11 @@ is configured, the appliance logs the configuration and falls back to
 
 If a forward proxy is configured, the host specified in `releases.url` is
 automatically excluded from the proxy.
+
+An air-gapped appliance also needs a registry mirror for its container images,
+and internal NTP servers to keep its clock synchronized. Both are set in the
+same user data, together with `releases`, as described in
+[Appliance Configuration](../../appliance/configuration).
 
 ## Serving the repositories
 

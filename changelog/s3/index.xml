@@ -7,7 +7,27 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Fri, 23 Oct 2026 22:12:13 +0300</lastBuildDate><atom:link href="https://www.plakar.io/changelog/s3/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 17:35:29 +0300</lastBuildDate><atom:link href="https://www.plakar.io/changelog/s3/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>S3 v1.1.11</title>
+      <link></link>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Retries requests that the server is slow to answer, which speeds up backups on providers with slow responses.</description>
+      
+    </item>
+    
+    <item>
+      <title>S3 v1.1.9</title>
+      <link></link>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Limits the size of the store configuration read from a bucket and supports creating stores on Garage.</description>
+      
+    </item>
     
     <item>
       <title>S3 v1.1.8</title>

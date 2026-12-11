@@ -7,6 +7,11 @@ each with its own resource. `plakar_organization` is the organization.
 that member a role. A membership on its own carries no permission, so a member
 without a grant can sign in to the organization and do nothing in it.
 
+Managing members and grants requires the application user of the provider's API
+key to hold the
+[Administrator](../../../access-control/permissions/administrator) or
+[Owner](../../../access-control/permissions/owner) role on the organization.
+
 ## Organizations
 
 An [organization](../../../access-control/organizations) is created under
@@ -53,11 +58,11 @@ Adding a person follows the invitation path. An address that already has an
 account gains the membership and nothing else. A new address gets an account
 with a one-time password, returned in `generated_password` and recorded in
 state, which the person is required to change at their first
-[sign-in](../../../intro/signing-in). The `account_created` attribute
-reports which of the two happened.
+[sign-in](../../../intro/signing-in). The `account_created` attribute reports
+which of the two happened.
 
 A service account is an
-[application user](../../../access-control/users#application-users). It has no
+[application user](../../../access-control/users/applications). It has no
 address and no interactive login, so its `generated_password` is inert and its
 API key is created from the web interface. This is also how the key the provider
 itself authenticates with comes into existence, which means the first

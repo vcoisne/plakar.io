@@ -4,7 +4,7 @@
 
 The `plakarkorp.plakar` collection drives Plakar Control Plane (PCP) from
 Ansible playbooks. It triggers backups, restores, syncs, checks and prunes,
-reads job state, and declares the stores, connectors, inventories and
+reads job state, and declares the schedules, stores, connectors, inventories and
 organizations those operations run against.
 
 Every module talks HTTPS to the PCP API. Nothing is installed on or run against
@@ -37,10 +37,10 @@ Point your job templates at the resulting image, and supply `PLAKAR_API_URL` and
 ## Authentication
 
 The collection authenticates with an API key belonging to an
-[application user](../../access-control/users#application-users), the account
-type intended for automation. Keys carry the `pcp_ak_` prefix, are shown once
-when minted, and belong to the organization they were minted in. An application
-user cannot mint its own key, so this is done from the web interface.
+[application user](../../access-control/users/applications), the account type
+intended for automation. Keys carry the `pcp_ak_` prefix, are shown once when
+minted, and belong to the organization they were minted in. An application user
+cannot mint its own key, so this is done from the web interface.
 
 Create the service account, grant it a role, and mint its key. The
 [Operator](../../access-control/permissions/operator) role suits a playbook that
@@ -83,9 +83,10 @@ tenant beneath the key's own organization without re-scoping.
 | `check`              | Verify the integrity of a store's snapshots.          |
 | `prune`              | Prune a store's snapshots by retention rule.          |
 | `job_info`           | Read job state, one job or a filtered list.           |
+| `schedule`           | Declare recurring backups, checks, syncs and prunes.  |
 | `store`              | Declare stores, initialized on creation.              |
 | `connector`          | Declare source and destination connectors.            |
-| `inventory`          | Declare inventories, provider-backed or self-managed. |
+| `inventory`          | Declare inventories, managed or self-managed.         |
 | `inventory_resource` | Declare resources in a self-managed inventory.        |
 | `inventory_sync`     | Re-read what an inventory's provider holds.           |
 | `inventory_info`     | Read inventories, their coverage and their resources. |
@@ -93,6 +94,10 @@ tenant beneath the key's own organization without re-scoping.
 | `member`             | Manage an organization's people and service accounts. |
 | `grant`              | Grant and revoke roles held by members.               |
 | `organization_info`  | Read an organization, its members and its grants.     |
+| `secret_provider`    | Declare secret providers.                             |
+| `integration`        | Install integrations from the catalog.                |
+| `environment`        | Manage an organization's environments.                |
+| `data_class`         | Manage an organization's data classes.                |
 
 Module names are written in full in a playbook, as `plakarkorp.plakar.backup`.
 Every option of every module is listed in the
@@ -168,6 +173,18 @@ or from an [edge](../../edges).
 
 
 ## [Organizations and Access](https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/organizations/index.md)
+
+
+
+## [Managing Secrets](https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/index.md)
+
+
+
+## [Integrations and Classification](https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/index.md)
+
+
+
+## [Scheduling](https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/index.md)
 
 
 

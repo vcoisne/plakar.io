@@ -4,6 +4,30 @@
 
 
 
+## [Back up Notion from your terminal, restore it with one command](https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/index.md)
+
+
+
+## [The physics of data: who controls your center of gravity?](https://www.plakar.io/posts/2026-12-07/the-physics-of-data/index.md)
+
+
+
+## [Recent advances in cryptanalysis: what it means for Plakar](https://www.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/index.md)
+
+
+
+## [Backup for Freedom: OVHcloud Backup Center runs on Plakar](https://www.plakar.io/posts/2026-11-20/ovhcloud-backup-center-plakar/index.md)
+
+
+
+## [How to backup and restore PVCs with the Kubernetes Operator](https://www.plakar.io/posts/2026-11-17/backup-restore-pvcs-kubernetes-operator-walkthrough/index.md)
+
+
+
+## [Free backup for KubeVirt VMs and OpenShift](https://www.plakar.io/posts/2026-10-28/free-backup-for-kubevirt-and-openshift/index.md)
+
+
+
 ## [Take a Glance: Plakar's OpenStack backup is now free in Plakar Community](https://www.plakar.io/posts/2026-10-22/backing-up-openstack-with-plakar/index.md)
 
 

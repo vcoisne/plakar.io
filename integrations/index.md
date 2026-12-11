@@ -4,6 +4,18 @@
 
 
 
+## [LDAP](https://www.plakar.io/integrations/ldap/index.md)
+
+
+
+## [SQLite](https://www.plakar.io/integrations/sqlite/index.md)
+
+
+
+## [OpenShift](https://www.plakar.io/integrations/openshift/index.md)
+
+
+
 ## [OpenStack](https://www.plakar.io/integrations/openstack/index.md)
 
 

@@ -26,6 +26,10 @@ Below is a list of links to the documentation for each supported integration.
 
 
 
+## [Rclone](https://www.plakar.io/docs/community/main/integrations/rclone/index.md)
+
+
+
 ## [Dropbox](https://www.plakar.io/docs/community/main/integrations/dropbox/index.md)
 
 
@@ -63,10 +67,6 @@ Below is a list of links to the documentation for each supported integration.
 
 
 ## [etcd](https://www.plakar.io/docs/community/main/integrations/etcd/index.md)
-
-
-
-## [Notion](https://www.plakar.io/docs/community/main/integrations/notion/index.md)
 
 
 
@@ -143,6 +143,42 @@ Below is a list of links to the documentation for each supported integration.
 
 
 ## [OpenStack](https://www.plakar.io/docs/community/main/integrations/openstack/index.md)
+
+
+
+## [OpenShift](https://www.plakar.io/docs/community/main/integrations/openshift/index.md)
+
+
+
+## [SQLite](https://www.plakar.io/docs/community/main/integrations/sqlite/index.md)
+
+
+
+## [LDAP](https://www.plakar.io/docs/community/main/integrations/ldap/index.md)
+
+
+
+## [Filesystem](https://www.plakar.io/docs/community/main/integrations/fs/index.md)
+
+
+
+## [PTAR](https://www.plakar.io/docs/community/main/integrations/ptar/index.md)
+
+
+
+## [Notion](https://www.plakar.io/docs/community/main/integrations/notion/index.md)
+
+
+
+## [OVHcloud](https://www.plakar.io/docs/community/main/integrations/ovhcloud/index.md)
+
+
+
+## [Oracle Database](https://www.plakar.io/docs/community/main/integrations/oracle/index.md)
+
+
+
+## [HashiCorp Vault](https://www.plakar.io/docs/community/main/integrations/vault/index.md)
 
 
 

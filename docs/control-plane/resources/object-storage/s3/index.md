@@ -10,7 +10,7 @@ S3-compatible storage system.
 [Managed inventories](../../inventories#managed-inventories) can discover S3
 buckets automatically for AWS, Scaleway and OVHcloud once the
 [required IAM permissions](#permissions) are configured. For S3-compatible
-endpoints not covered by managed discovery, such as MinIO, you can instead set
+endpoints not covered by managed discovery, such as Garage, you can instead set
 up a [self-managed inventory](../../inventories/self-managed) and add the S3
 resource manually.
 
@@ -69,6 +69,23 @@ flowchart TD
 {{< /mermaid >}}
 <!-- prettier-ignore-end -->
 
+## Authentication
+
+An S3 app authenticates in one of two ways. With **Access Key** and **Secret
+Access Key** set, it uses those static credentials. With both left empty, it
+uses ambient credentials, the IAM role of the AWS environment its task runs in:
+
+- the IAM role attached to the EC2 instance, through its instance profile
+- the task role of an ECS task
+- the IAM role of an EKS pod, through IAM Roles for Service Accounts or Pod
+  Identity
+
+Ambient credentials let Plakar Control Plane reach S3 on AWS without storing any
+keys. The credentials come from the machine that runs the task, so a task run on
+an [edge](../../edges) uses the role of the edge rather than the role of Plakar
+Control Plane. Whichever role is used needs the [permissions](#permissions)
+listed below.
+
 ## Shared Configuration
 
 The following settings are available when configuring source, store or
@@ -80,10 +97,10 @@ destination apps.
 > [managed inventories](../../inventories#managed-inventories), most of these
 > fields are already pre-filled and do not need to be set manually.
 
-- **Access Key**: Required. The access key used to authenticate with the S3
-  endpoint.
-- **Secret Access Key**: Required. The secret access key used to authenticate
-  with the S3 endpoint.
+- **Access Key**: Optional. The access key used to authenticate with the S3
+  endpoint. See [Authentication](#authentication).
+- **Secret Access Key**: Optional. The secret access key used to authenticate
+  with the S3 endpoint. See [Authentication](#authentication).
 - **Root**: The bucket path prefix Plakar Control Plane uses when reading and
   writing objects. When the bucket name is not part of the hostname, the bucket
   name needs to be provided here as a path prefix, for example `/bucket-name`
@@ -94,7 +111,7 @@ destination apps.
   S3 bucket named `eu.mybucket`, set this to `https://s3.amazonaws.com` and
   enable Virtual Host. This is not needed for Scaleway Object Storage.
 - **Port**: The TCP port to connect on. Only needed when the endpoint runs on a
-  non-standard port, for example `9000` for a local MinIO instance. AWS S3 and
+  non-standard port, for example `3900` for a local Garage instance. AWS S3 and
   Scaleway Object Storage use the standard HTTPS port and do not require this to
   be set.
 - **Region**: The S3 region to use for request signing. Only needed for
@@ -109,8 +126,8 @@ destination apps.
   `s3.fr-par.scw.cloud` so this should be disabled.
 - **Use TLS**: Enables TLS when connecting to the S3 endpoint. Should be enabled
   whenever communicating over the internet, such as with AWS S3 or Scaleway
-  Object Storage. For local endpoints like MinIO on `localhost:9000` this is not
-  needed.
+  Object Storage. For local endpoints like Garage on `localhost:3900` this is
+  not needed.
 - **TLS Insecure No Verify**: Disables TLS certificate verification. This should
   only ever be used for testing, enabling it in production means Plakar Control
   Plane will not verify the identity of the endpoint it is connecting to.
@@ -174,40 +191,55 @@ Plakar will use to authenticate. See the documentation on
 for instructions on how to set up the permissions and generate an access key and
 secret access key.
 
-| Permission                   | Description                                 |
-| ---------------------------- | ------------------------------------------- |
-| `s3:ListBucket`              | List objects in a bucket                    |
-| `s3:GetObject`               | Read object content                         |
-| `s3:GetObjectVersion`        | Read a specific version of an object        |
-| `s3:GetObjectTagging`        | Read object tags                            |
-| `s3:GetObjectVersionTagging` | Read tags on a specific object version      |
-| `s3:GetBucketLocation`       | Know which region the bucket is in          |
-| `s3:GetBucketVersioning`     | Know if versioning is enabled               |
-| `s3:PutObject`               | Write backup data or restored objects       |
-| `s3:PutObjectTagging`        | Write tags on objects (metadata, retention) |
-| `s3:DeleteObject`            | Prune old backups or clean before restore   |
-| `s3:PutBucketVersioning`     | Restore versioning config to match original |
+| Permission                            | Description                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------ |
+| `s3:ListBucket`                       | List objects in a bucket                                                 |
+| `s3:GetObject`                        | Read object content                                                      |
+| `s3:GetObjectVersion`                 | Read a specific version of an object                                     |
+| `s3:GetObjectTagging`                 | Read object tags                                                         |
+| `s3:GetObjectVersionTagging`          | Read tags on a specific object version                                   |
+| `s3:GetBucketLocation`                | Know which region the bucket is in                                       |
+| `s3:GetBucketVersioning`              | Know if versioning is enabled                                            |
+| `s3:GetBucketObjectLockConfiguration` | Know if Object Lock is enabled when creating a store                     |
+| `s3:ListBucketVersions`               | List the versions of the store configuration when Object Lock is enabled |
+| `s3:PutObject`                        | Write backup data or restored objects                                    |
+| `s3:PutObjectTagging`                 | Write tags on objects (metadata, retention)                              |
+| `s3:DeleteObject`                     | Prune old backups or clean before restore                                |
+| `s3:PutBucketVersioning`              | Restore versioning config to match original                              |
+
+Bucket permissions apply to the bucket, and object permissions to the objects in
+it, so the policy grants them in two statements:
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "BucketAccess",
       "Effect": "Allow",
       "Action": [
         "s3:ListBucket",
+        "s3:ListBucketVersions",
+        "s3:GetBucketLocation",
+        "s3:GetBucketObjectLockConfiguration",
+        "s3:GetBucketVersioning",
+        "s3:PutBucketVersioning"
+      ],
+      "Resource": "arn:aws:s3:::your-bucket"
+    },
+    {
+      "Sid": "ObjectAccess",
+      "Effect": "Allow",
+      "Action": [
         "s3:GetObject",
         "s3:GetObjectVersion",
         "s3:GetObjectTagging",
         "s3:GetObjectVersionTagging",
-        "s3:GetBucketLocation",
-        "s3:GetBucketVersioning",
         "s3:PutObject",
         "s3:PutObjectTagging",
-        "s3:DeleteObject",
-        "s3:PutBucketVersioning"
+        "s3:DeleteObject"
       ],
-      "Resource": ["arn:aws:s3:::your-bucket", "arn:aws:s3:::your-bucket/*"]
+      "Resource": "arn:aws:s3:::your-bucket/*"
     }
   ]
 }

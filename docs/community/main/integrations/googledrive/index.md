@@ -1,111 +1,43 @@
 
 # Google Drive
 
-Google Drive is a widely used cloud storage service provided by Google, offering
-users the ability to store files, share documents, and collaborate in real time.
+Google Drive is Google's cloud storage service for storing, sharing and
+collaborating on files.
 
-[Rclone](https://rclone.org/) is a command-line program to manage files on cloud
-storage, and supports Google Drive as one of its many backends.
-
-The Rclone integration package for Plakar provides three connectors:
-
-| Connector type            | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| **Storage connector**     | Host a Kloset store inside a Rclone remote.            |
-| **Source connector**      | Back up a Rclone remote into a Kloset store.           |
-| **Destination connector** | Restore data from a Kloset store into a Rclone remote. |
+The Google Drive integration backs up Google Drive folders into a Kloset store,
+restores snapshots to Google Drive, and hosts Kloset stores in Google Drive. It
+is part of the [Rclone integration](../rclone), and reaches Google Drive through
+a Rclone remote. See the Rclone integration for the connectors and their
+options.
 
 **Requirements**
 
-- Rclone must be installed, and at least one Google Drive remote must be
-  configured.
+- The Rclone package, installed as described in the
+  [Rclone integration](../rclone#installation).
+- Rclone installed, with at least one Google Drive remote configured.
 
 **Typical use cases**
 
-- Cold backup of Google Drive folders
-- Long-term archiving and disaster recovery
-- Portable export and vendor escape to other platforms
+- Cold backup of Google Drive folders.
+- Long-term archiving and disaster recovery.
+- Portable export and vendor escape to other platforms.
 
-## Installation
+## Configuring a Google Drive remote
 
-To interact with Google Drive, you need to install the Rclone Plakar package.
+The connectors reach Google Drive through a Rclone remote. The remote is created
+with Rclone and then imported into Plakar as a source, destination or store
+configuration.
 
-{{< tabs >}}
-
-{{< tab label="Pre-built package" >}}
-
-Pre-compiled packages are available for common platforms and provide the
-simplest installation method.
-
-> [!NOTE]+ Logging In Pre-built packages require Plakar authentication. See
-> [Logging in to Plakar](../../guides/logging-in-to-plakar) for details.
-
-Install the Rclone package:
-
-```bash
-$ plakar pkg add rclone
-```
-
-Verify installation:
-
-```bash
-$ plakar pkg show
-```
-
-{{< /tab >}}
-
-{{< tab label="Building from source" >}}
-
-Source builds are useful when pre-built packages are unavailable or when
-customization is required.
-
-**Prerequisites:**
-
-- Go toolchain compatible with your **Plakar** version
-
-Build the package:
-
-```bash
-$ plakar pkg build rclone
-```
-
-A package archive will be created in the current directory (e.g.,
-`rclone_v1.0.0_darwin_arm64.ptar`).
-
-Install the package:
-
-```bash
-$ plakar pkg add -allow-unsigned ./rclone_v1.0.0_darwin_arm64.ptar
-```
-
-Verify installation:
-
-```bash
-$ plakar pkg show
-```
-
-{{< /tab >}}
-
-{{< /tabs >}}
-
-To list, upgrade, or remove the package, see
-[managing packages guide](../../guides/managing-packages/).
-
-## Generate Rclone configuration
-
-Install Rclone on your system by following the instructions at
-[https://rclone.org/install/](https://rclone.org/install/).
-
-Then, run the following command to configure Rclone with Google Drive:
+Install Rclone by following the instructions at
+[https://rclone.org/install/](https://rclone.org/install/), then start the
+interactive configuration:
 
 ```bash
 $ rclone config
 ```
 
-You will be guided through a series of prompts to set up a new remote for Google
-Drive.
-
-For Rclone v1.72.1, the configuration flow is as follows:
+The command prompts for the settings of a new Google Drive remote. For Rclone
+v1.72.1, the configuration flow is as follows:
 
 1. Choose `n` to create a new remote.
 2. Name the remote (e.g., `mydrive`).
@@ -140,173 +72,42 @@ For Rclone v1.72.1, the configuration flow is as follows:
 > Rclone will then treat that folder as its root, and all Plakar data will be
 > written there instead of at the top level of your drive.
 
-To verify that the remote is configured, run:
+Verify that the remote is configured:
 
 ```bash
 $ rclone config show mydrive
 ```
 
-And to verify you have access to your Google Drive files, run:
+Verify access to your Google Drive files:
 
 ```bash
 $ rclone ls mydrive:
 ```
 
-The output should list the files and folders in your Google Drive.
+The output lists the files and folders in your Google Drive.
 
-## Connectors
+## Example
 
-The Rclone package provides storage, source, and destination connectors to
-interact with Google Drive via Rclone.
-
-You can use any combination of these connectors together with other supported
-Plakar connectors.
-
-### Storage connector
-
-The Plakar Rclone package provides a storage connector to host Kloset stores on
-Rclone remotes.
-
-<!-- prettier-ignore-start -->
-{{< mermaid >}}
-flowchart LR
-
-Source["Source data"]
-
-Plakar["Plakar"]
-
-Via["Store snapshot via<br/>Rclone storage connector"]
-
-subgraph Store["Rclone Remote"]
-  Kloset["Kloset Store"]
-end
-
-Source --> Plakar --> Via --> Kloset
-{{< /mermaid >}}
-<!-- prettier-ignore-end -->
-
-#### Configure
+Import the remote as a source, then back it up:
 
 ```bash
-# Import the rclone configuration as a storage configuration.
-# Replace "mydrive" with your Rclone remote name.
-$ rclone config show | plakar store import -rclone mydrive
-
-# Initialize the Kloset store
-$ plakar at "@mydrive" create
-
-# List snapshots in the Kloset store
-$ plakar at "@mydrive" ls
-
-# Verify integrity of the Kloset store
-$ plakar at "@mydrive" check
-
-# Back up a local folder to the Kloset store
-$ plakar at "@mydrive" backup /etc
-
-# Back up a source configured in Plakar to the Kloset store
-$ plakar at "@mydrive" backup "@my_source"
-```
-
-#### Options
-
-These options can be set when configuring the storage connector with
-`plakar store add` or `plakar store set`:
-
-| Option       | Purpose                     |
-| ------------ | --------------------------- |
-| `passphrase` | The Kloset store passphrase |
-
-### Source connector
-
-The Plakar Rclone package provides a source connector to back up remote
-directories accessible via Rclone.
-
-<!-- prettier-ignore-start -->
-{{< mermaid >}}
-flowchart LR
-
-subgraph Source["Rclone Remote"]
-  FS["Data"]
-end
-
-Plakar["Plakar"]
-
-Via["Retrieve data via<br/>Rclone source connector"]
-
-Store["Kloset Store"]
-
-FS --> Via --> Plakar --> Store
-{{< /mermaid >}}
-<!-- prettier-ignore-end -->
-
-#### Configure
-
-```bash
-# Import the rclone configuration as a source configuration.
-# Replace "mydrive" with your Rclone remote name.
 $ rclone config show | plakar source import -rclone mydrive
 
-# Back up the remote directory to the Kloset store on the filesystem
 $ plakar at /var/backups backup "@mydrive"
-
-# Or back up the remote directory to a Kloset store configured with "plakar store add"
-$ plakar at "@store" backup "@mydrive"
 ```
 
-#### Options
+See the [Rclone integration](../rclone#example) for restoring to the remote and
+hosting a Kloset store in it.
 
-The Rclone source connector doesn't support any specific options.
+## Limitations and scope
 
-### Destination connector
-
-The Rclone package provides a destination connector to restore snapshots to
-remote directories reachable over Rclone.
-
-<!-- prettier-ignore-start -->
-{{< mermaid >}}
-flowchart LR
-
-Store["Kloset Store"]
-
-Plakar["Plakar"]
-
-Via["Push data via<br/>Rclone destination connector"]
-
-subgraph Destination["Rclone Remote"]
-  FS["Data"]
-end
-
-Store --> Plakar --> Via --> FS
-{{< /mermaid >}}
-<!-- prettier-ignore-end -->
-
-#### Configure
-
-```bash
-# Import the rclone configuration as a destination configuration.
-# Replace "mydrive" with your Rclone remote name.
-$ rclone config show | plakar destination import -rclone mydrive
-
-# Restore a snapshot from a filesystem-hosted Kloset store to the Rclone remote
-$ plakar at /var/backups restore -to "@mydrive" <snapshot_id>
-
-# Or restore a snapshot from the Kloset store configured with "plakar store add store …"
-$ plakar at "@store" restore -to "@mydrive" <snapshot_id>
-```
-
-#### Options
-
-The Rclone destination connector doesn't support any specific options.
-
-## Limitations and considerations
-
-- Google Drive API has rate limits, heavy usage may require throttling.
-- File version history is not preserved. Only the current version of each file
-  is snapshotted.
-- Shared links and permissions are not preserved in snapshots.
+The Google Drive API applies rate limits, and heavy usage may require
+throttling. File version history is not preserved. Only the current version of
+each file is snapshotted. Shared links and permissions are not preserved in
+snapshots.
 
 ## See also
 
+- [Rclone integration](../rclone)
 - [Rclone documentation for Google Drive](https://rclone.org/drive/)
 

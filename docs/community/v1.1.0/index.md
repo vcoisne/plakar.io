@@ -43,7 +43,7 @@ through `v1.1.8`.
 - [S3](https://www.plakar.io/docs/community/v1.1.0/integrations/s3/index.md): Back up and restore S3 buckets with Plakar.
 - [SFTP / SSH](https://www.plakar.io/docs/community/v1.1.0/integrations/sftp/index.md): Back up and restore remote directories over SFTP/SSH, and host Kloset stores on remote SFTP servers.
 - [HTTP(S)](https://www.plakar.io/docs/community/v1.1.0/integrations/http/index.md): Install and configure the HTTP(S) integration for Plakar.
-- [Notion](https://www.plakar.io/docs/community/v1.1.0/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
+- [Rclone](https://www.plakar.io/docs/community/v1.1.0/integrations/rclone/index.md): Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.
 - [Dropbox](https://www.plakar.io/docs/community/v1.1.0/integrations/dropbox/index.md): Back up and restore your Dropbox with Plakar, and host Kloset stores in Dropbox.
 - [iCloud Drive](https://www.plakar.io/docs/community/v1.1.0/integrations/iclouddrive/index.md): Back up and restore your iCloud Drive with Plakar, and host Kloset stores in iCloud Drive.
 - [Koofr](https://www.plakar.io/docs/community/v1.1.0/integrations/koofr/index.md): Back up and restore your Koofr with Plakar, and host Kloset stores in Koofr.
@@ -54,8 +54,8 @@ through `v1.1.8`.
 - [Proxmox](https://www.plakar.io/docs/community/v1.1.0/integrations/proxmox/index.md): Back up and restore Proxmox virtual machines and containers with Plakar.
 - [Kubernetes](https://www.plakar.io/docs/community/v1.1.0/integrations/kubernetes/index.md): Back up and restore Kubernetes resources and persistent volumes with Plakar.
 - [etcd](https://www.plakar.io/docs/community/v1.1.0/integrations/etcd/index.md): Back up etcd clusters with Plakar.
-- [PostgreSQL](https://www.plakar.io/docs/community/v1.1.0/integrations/postgres/index.md): Back up and restore PostgreSQL databases with Plakar — logical dumps, AWS IAM authentication, and physical base backups.
-- [MySQL / MariaDB](https://www.plakar.io/docs/community/v1.1.0/integrations/mysql/index.md): Back up and restore MySQL and MariaDB databases with Plakar — logical dumps via mysqldump and mariadb-dump, with Google Cloud SQL support.
+- [PostgreSQL](https://www.plakar.io/docs/community/v1.1.0/integrations/postgres/index.md): Back up and restore PostgreSQL databases with Plakar using logical dumps, AWS IAM authentication, or physical base backups.
+- [MySQL / MariaDB](https://www.plakar.io/docs/community/v1.1.0/integrations/mysql/index.md): Back up and restore MySQL and MariaDB databases with Plakar using logical dumps from mysqldump and mariadb-dump, including Google Cloud SQL.
 - [Azure Blob Storage](https://www.plakar.io/docs/community/v1.1.0/integrations/azblob/index.md): Back up and restore Azure Blob Storage containers with Plakar.
 - [Google Cloud Storage](https://www.plakar.io/docs/community/v1.1.0/integrations/gcs/index.md): Back up and restore Google Cloud Storage buckets with Plakar.
 - [OCI Registry](https://www.plakar.io/docs/community/v1.1.0/integrations/oci/index.md): Use an OCI registry as a Kloset store backend with Plakar.
@@ -68,11 +68,20 @@ through `v1.1.8`.
 - [Microsoft SQL Server](https://www.plakar.io/docs/community/v1.1.0/integrations/mssql/index.md): Back up and restore a Microsoft SQL Server installation on a live Windows host.
 - [Microsoft Active Directory](https://www.plakar.io/docs/community/v1.1.0/integrations/msad/index.md): Back up and restore Windows System State of Active Directory Domain Controllers with Plakar.
 - [SMB / CIFS](https://www.plakar.io/docs/community/v1.1.0/integrations/smb/index.md): Back up and restore SMB shares with Plakar.
-- [NFS](https://www.plakar.io/docs/community/v1.1.0/integrations/nfs/index.md): Back up and restore NFS exports with Plakar.
+- [NFS](https://www.plakar.io/docs/community/v1.1.0/integrations/nfs/index.md): Back up and restore NFS exports, and host Kloset stores on them.
 - [MongoDB](https://www.plakar.io/docs/community/v1.1.0/integrations/mongodb/index.md): Back up and restore MongoDB databases with Plakar.
 - [VMware](https://www.plakar.io/docs/community/v1.1.0/integrations/vmware/index.md): Back up and restore VMware vSphere virtual machines with Plakar.
 - [Scaleway](https://www.plakar.io/docs/community/v1.1.0/integrations/scaleway/index.md): Back up and restore Scaleway instances, block volumes and Secret Manager secrets with Plakar.
 - [OpenStack](https://www.plakar.io/docs/community/v1.1.0/integrations/openstack/index.md): Back up and restore OpenStack Nova servers and Cinder volumes with Plakar.
+- [OpenShift](https://www.plakar.io/docs/community/v1.1.0/integrations/openshift/index.md): Back up and restore OpenShift resources, persistent volumes and OpenShift Virtualization virtual machines with Plakar.
+- [SQLite](https://www.plakar.io/docs/community/v1.1.0/integrations/sqlite/index.md): Host a Kloset store in a single SQLite database file.
+- [LDAP](https://www.plakar.io/docs/community/v1.1.0/integrations/ldap/index.md): Back up an LDAP directory with Plakar.
+- [Filesystem](https://www.plakar.io/docs/community/v1.1.0/integrations/fs/index.md): Back up and restore local or mounted filesystems, and keep Kloset stores on them, with Plakar.
+- [PTAR](https://www.plakar.io/docs/community/v1.1.0/integrations/ptar/index.md): Package data into a single portable Kloset archive and read it back with Plakar.
+- [Notion](https://www.plakar.io/docs/community/v1.1.0/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
+- [OVHcloud](https://www.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/index.md): Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.
+- [Oracle Database](https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/index.md): Back up and restore an Oracle container database with RMAN.
+- [HashiCorp Vault](https://www.plakar.io/docs/community/v1.1.0/integrations/vault/index.md): Back up and restore a HashiCorp Vault cluster with Plakar.
 
 
 ## [Explanations](https://www.plakar.io/docs/community/v1.1.0/explanations/index.md)

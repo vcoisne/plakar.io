@@ -41,9 +41,9 @@ out, which is how the key is normally supplied in CI.
 ## Authentication
 
 The provider authenticates with an API key belonging to an
-[application user](../../access-control/users#application-users), the account
-type intended for automation. API keys carry the `pcp_ak_` prefix and are
-created from the web interface.
+[application user](../../access-control/users/applications), the account type
+intended for automation. API keys carry the `pcp_ak_` prefix and are created
+from the web interface.
 
 An API key belongs to one organization, and the provider acts in that
 organization unless told otherwise. Setting `organization_id` on the provider
@@ -66,9 +66,12 @@ and reaching them at the configure level or above requires at least the
 The `fields` of a store or a connector hold the credentials Plakar Control Plane
 uses to reach a resource, and Terraform records them in state. The same applies
 to `generated_password`, the one-time password returned when a member resource
-registers a new account. State therefore contains secrets that grant access to
-the systems being backed up, and needs a backend that encrypts at rest and
-restricts who can read it.
+registers a new account. State that holds them grants access to the systems
+being backed up, and needs a backend that encrypts at rest and restricts who can
+read it.
+
+To keep a credential out of state, store it in a
+[secret provider or send it as a write-only field](./secrets).
 
 ## A worked example
 
@@ -172,6 +175,14 @@ Every argument and attribute of every resource and data source is listed in the
 
 
 ## [Organizations and Access](https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/organizations/index.md)
+
+
+
+## [Managing Secrets](https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/index.md)
+
+
+
+## [Integrations and Classification](https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/index.md)
 
 
 

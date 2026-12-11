@@ -26,12 +26,16 @@ Plane supports the following compute resources:
 
 
 
-## [OVHcloud Compute](https://www.plakar.io/docs/control-plane/resources/compute/ovhcloud/index.md)
+## [Kubernetes](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes/index.md)
+
+- [Kubernetes Cluster](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes/cluster/index.md): How to back up and restore the manifests of a Kubernetes cluster or namespace in Plakar Control Plane.
+- [Kubernetes VM](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes/vm/index.md): How to configure a KubeVirt virtual machine resource in Plakar Control Plane.
 
 
+## [OpenShift](https://www.plakar.io/docs/control-plane/resources/compute/openshift/index.md)
 
-## [Kubernetes VM](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes-vm/index.md)
-
+- [OpenShift Cluster](https://www.plakar.io/docs/control-plane/resources/compute/openshift/cluster/index.md): How to back up and restore the manifests of an OpenShift cluster or namespace in Plakar Control Plane.
+- [OpenShift VM](https://www.plakar.io/docs/control-plane/resources/compute/openshift/vm/index.md): How to configure an OpenShift Virtualization virtual machine resource in Plakar Control Plane.
 
 
 

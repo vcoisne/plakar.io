@@ -3,10 +3,9 @@
 
 Organization settings apply to one organization only. Every organization on the
 instance carries its own settings, so changing them affects that organization
-and the resources that belong to it, and nothing else.
-
-Settings that apply to the appliance as a whole, and so to every organization it
-hosts, are [Control Plane settings](../../operations/control-plane-settings).
+and the resources that belong to it, and nothing else. Settings that apply to
+the appliance as a whole, and so to every organization it hosts, are
+[Control Plane settings](../../operations/control-plane-settings).
 
 ## Handing settings down
 
@@ -57,9 +56,14 @@ at sign-in.
 Two time-to-live (TTL) durations are configured together here:
 
 - **Authentication badge TTL:** how long an authentication badge remains valid.
-  The badge indicates the current authentication status of a session.
-- **API key rotation TTL:** how long an API key remains valid after its owner
-  rotates it.
+  The badge indicates the current authentication status of a session. Defaults
+  to 1 day.
+- **API key rotation TTL:** how long the new key issued when an application
+  [rotates its API key](../users/applications#rotating-an-api-key) remains
+  valid. Defaults to 90 days.
+
+When neither this organization nor any organization above it sets a lifetime,
+the default applies and the screen shows it with a **(default)** label.
 
 ### Two-factor authentication
 
@@ -70,12 +74,50 @@ Plane until a factor is enrolled. See
 [two-factor authentication](../two-factor-authentication) for what a member sets
 up and how it is used at sign-in.
 
+Only an [Owner](../permissions/owner), an
+[Organization Admin](../permissions/organization-admin) or the
+[Superuser](../permissions/superuser) can change this setting.
+
+### Single sign-on
+
+Tie email domains to a single sign-on provider. A person whose email address is
+in one of the domains signs in with that provider, and joins this organization
+at the first sign-in. Only the Superuser and Platform Admins can change the
+domains, not the admins of the organization. See
+[who manages single sign-on](../sso#who-manages-single-sign-on). See
+[Single Sign-On](../sso) for how providers are added.
+
+## Sign-in and AI agents
+
+The address members use to reach this organization, and whether they can sign in
+with an identity provider.
+
+### Public URL
+
+The address that members and identity providers reach this organization at, such
+as `https://pcp.example.com`. Single sign-on needs it, because Plakar Control
+Plane does not know its own address. Organizations below always inherit it, and
+can set their own. Only the [Superuser](../permissions/superuser) and
+[Platform Admins](../permissions/platform-admin) can set it. See
+[setting the public URL](../sso#setting-the-public-url).
+
+### Single sign-on
+
+Lets members of this organization sign in with an identity provider. Turning it
+off only pauses single sign-on. PCP revokes nothing, and keeps the providers and
+email domains. Organizations below inherit it by default. You can also keep it
+to this organization or lock it, as described in
+[handing settings down](#handing-settings-down). An organization that uses the
+public URL of an organization above it cannot set its own switch. It follows the
+switch of that organization. See
+[turning single sign-on on](../sso#turning-single-sign-on-on).
+
 ## System
 
 The system settings connect the organization to the infrastructure around Plakar
 Control Plane. They define the mail server used for its email, an external
-Vector instance that receives a copy of its logs, and whether edges can enroll
-in it to run its tasks.
+Vector instance that receives a copy of the logs of Plakar Control Plane, and
+the key edges enroll with.
 
 ### SMTP
 
@@ -86,24 +128,31 @@ details.
 
 ### Vector
 
-Forward Plakar Control Plane logs to a Vector instance you manage. Plakar
-Control Plane runs its own internal Vector instance for local log processing.
-This setting adds the instance you provide as an additional
-[Vector sink](https://vector.dev/docs/reference/configuration/sinks/vector/), so
-a copy of the logs is forwarded there rather than replacing local processing.
+Plakar Control Plane processes its logs with its own Vector instance. This
+setting forwards a copy of them to a Vector instance you manage, which PCP adds
+as a
+[Vector sink](https://vector.dev/docs/reference/configuration/sinks/vector/).
+
+PCP uses only the address set in the root organization, and forwards the logs of
+the whole deployment there. An address with no scheme connects over HTTPS, so
+use `http://host:port` for a Vector instance that listens over plain HTTP.
+
+PCP reads the level of each log line before forwarding it, so your Vector
+instance receives `level`, `msg` and `attrs` fields alongside the original
+`message`.
 
 ### Edge enrollment
 
-Enable edge enrollment to allow remote `plakar-edge` executors to register with
-Plakar Control Plane. Enrollment is disabled by default. Once enabled, an
-enrollment key is generated for the initial registration process, and it can be
-regenerated at any time. See [Edge enrollment](../../edges/enrollment) for more
-information.
+> [!WARNING]+ Deprecated
+>
+> The organization enrollment key is deprecated. Create an
+> [edge pool](../../edges/enrollment#creating-and-managing-pools) for your edges
+> and enroll them with the key of that pool instead.
 
-This setting also decides which edges an organization can use. An organization
-that inherits it can run tasks on the edges of the organization that set it, in
-addition to its own, however many levels above that organization is. See
-[sharing edges with child organizations](../../edges/enrollment#sharing-edges-with-child-organizations).
+An enrollment key for the organization itself, separate from the keys of its
+pools. Edges that enroll with it join the default pool. Closing or regenerating
+it does not affect pool keys. See
+[organization enrollment key](../../edges/enrollment#organization-enrollment-key).
 
 ## Notifications
 

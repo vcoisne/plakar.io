@@ -7,14 +7,154 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Fri, 23 Oct 2026 22:12:13 +0300</lastBuildDate><atom:link href="https://www.plakar.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 17:35:29 +0300</lastBuildDate><atom:link href="https://www.plakar.io/tags/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Backup</title>
       <link>https://www.plakar.io/tags/backup/</link>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +1400</pubDate>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +1400</pubDate>
       
       <guid>https://www.plakar.io/tags/backup/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Integration</title>
+      <link>https://www.plakar.io/tags/integration/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/tags/integration/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Notion</title>
+      <link>https://www.plakar.io/tags/notion/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/tags/notion/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Restore</title>
+      <link>https://www.plakar.io/tags/restore/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/tags/restore/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Sovereignty</title>
+      <link>https://www.plakar.io/tags/sovereignty/</link>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/sovereignty/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Tech-Rocks</title>
+      <link>https://www.plakar.io/tags/tech-rocks/</link>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/tech-rocks/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Cryptography</title>
+      <link>https://www.plakar.io/tags/cryptography/</link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/tags/cryptography/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Plakar</title>
+      <link>https://www.plakar.io/tags/plakar/</link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/tags/plakar/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Kubernetes</title>
+      <link>https://www.plakar.io/tags/kubernetes/</link>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/kubernetes/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Ovhcloud</title>
+      <link>https://www.plakar.io/tags/ovhcloud/</link>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/ovhcloud/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Partnership</title>
+      <link>https://www.plakar.io/tags/partnership/</link>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/partnership/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Gitops</title>
+      <link>https://www.plakar.io/tags/gitops/</link>
+      <pubDate>Tue, 17 Nov 2026 10:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/gitops/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Resilience-as-Code</title>
+      <link>https://www.plakar.io/tags/resilience-as-code/</link>
+      <pubDate>Tue, 17 Nov 2026 10:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/tags/resilience-as-code/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Kubevirt</title>
+      <link>https://www.plakar.io/tags/kubevirt/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/tags/kubevirt/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Openshift</title>
+      <link>https://www.plakar.io/tags/openshift/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/tags/openshift/</guid>
       <description></description>
       
     </item>
@@ -25,16 +165,6 @@
       <pubDate>Thu, 22 Oct 2026 00:00:00 +1400</pubDate>
       
       <guid>https://www.plakar.io/tags/cinder/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Integration</title>
-      <link>https://www.plakar.io/tags/integration/</link>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +1400</pubDate>
-      
-      <guid>https://www.plakar.io/tags/integration/</guid>
       <description></description>
       
     </item>
@@ -140,36 +270,6 @@
     </item>
     
     <item>
-      <title>Gitops</title>
-      <link>https://www.plakar.io/tags/gitops/</link>
-      <pubDate>Wed, 23 Sep 2026 10:00:00 +0100</pubDate>
-      
-      <guid>https://www.plakar.io/tags/gitops/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Kubernetes</title>
-      <link>https://www.plakar.io/tags/kubernetes/</link>
-      <pubDate>Wed, 23 Sep 2026 10:00:00 +0100</pubDate>
-      
-      <guid>https://www.plakar.io/tags/kubernetes/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Resilience-as-Code</title>
-      <link>https://www.plakar.io/tags/resilience-as-code/</link>
-      <pubDate>Wed, 23 Sep 2026 10:00:00 +0100</pubDate>
-      
-      <guid>https://www.plakar.io/tags/resilience-as-code/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Active-Directory</title>
       <link>https://www.plakar.io/tags/active-directory/</link>
       <pubDate>Tue, 08 Sep 2026 10:00:00 +0100</pubDate>
@@ -245,16 +345,6 @@
       <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.plakar.io/tags/documentation/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Plakar</title>
-      <link>https://www.plakar.io/tags/plakar/</link>
-      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/tags/plakar/</guid>
       <description></description>
       
     </item>
@@ -640,7 +730,7 @@
     </item>
     
     <item>
-      <title>UI</title>
+      <title>Ui</title>
       <link>https://www.plakar.io/tags/ui/</link>
       <pubDate>Sun, 11 Jan 2026 20:00:00 +0100</pubDate>
       
@@ -705,16 +795,6 @@
       <pubDate>Tue, 16 Sep 2025 10:00:00 +0100</pubDate>
       
       <guid>https://www.plakar.io/tags/integrations/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Notion</title>
-      <link>https://www.plakar.io/tags/notion/</link>
-      <pubDate>Tue, 16 Sep 2025 10:00:00 +0100</pubDate>
-      
-      <guid>https://www.plakar.io/tags/notion/</guid>
       <description></description>
       
     </item>

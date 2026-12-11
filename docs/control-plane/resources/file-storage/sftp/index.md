@@ -15,6 +15,10 @@ image includes the OpenSSH client. When the task runs on a binary edge or on a
 client on it, for example with the `openssh-client` package on Debian and
 Ubuntu. See [SSH client](../../edges/requirements#ssh-client).
 
+Without **Host Key**, `ssh` checks the remote machine against the `known_hosts`
+file of the user running the edge, and refuses a machine it does not list. Set
+**Host Key**, or add the remote machine to that file on the edge.
+
 ## Inventory Management
 
 Currently no [managed inventory](../../inventories#managed-inventories) has the
@@ -169,6 +173,13 @@ and absolute targets are compared as paths on the remote machine. A link whose
 target falls outside the root path, such as `../../etc/passwd` or
 `/usr/bin/python3` restored under `/srv/restore`, is reported as failed and is
 not created.
+
+The SFTP server follows symbolic links in every path it receives, so Plakar
+writes an entry only when its parent is the root path, a directory created by
+the same restore, or an existing directory on the remote machine that is not a
+symbolic link. Other entries are reported as failed. For example, if
+`/srv/restore/logs` is a symbolic link to `/var/log`, every entry below `logs`
+fails.
 
 ## Permissions
 

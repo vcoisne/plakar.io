@@ -1,3 +1,7 @@
+# Encrypted, deduplicated backups for NFS exports
+
+Protect the shared storage your infrastructure runs on against accidental deletion, ransomware, and appliance failure. Plakar captures immutable, encrypted snapshots of NFS exports on NAS appliances and Unix file servers, restorable to any export or environment.
+
 
 ## Why protecting NFS exports matters
 
@@ -57,6 +61,8 @@ runs:
 - **Destination Connector**: restore a verified snapshot to the original export,
   a replacement appliance, or a different environment, recreating the directory
   hierarchy and file contents.
+- **Storage Connector**: host a Kloset Store on an export, so backups land on
+  the NAS or file server you already run, encrypted and deduplicated.
 
 This makes it possible to:
 

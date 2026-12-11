@@ -4,7 +4,9 @@
 Scaleway block storage resources represent persistent block volumes managed by
 Scaleway. Plakar Control Plane backs up block storages by triggering a Scaleway
 snapshot export, which saves the volume as a QCOW2 image to a Scaleway Object
-Storage bucket, then backs up that image into the Kloset store.
+Storage bucket, then backs up that image into the Kloset store. When the volume
+cannot be exported, for example because the snapshot quota of the Scaleway
+project is reached, the backup fails and commits no snapshot.
 
 Plakar Control Plane currently supports backing up Scaleway Block Storage
 resources but not restoring them.
@@ -28,8 +30,8 @@ when backing up other Scaleway resources such as instances.
 [Managed inventories](../../inventories#managed-inventories) can discover
 Scaleway Block Storage volumes automatically once connected to your Scaleway
 project. Scaleway Block Storage resources are only discovered by the
-[Scaleway inventory](../../inventories/managed/scaleway) and cannot be setup
-by a self-managed inventory.
+[Scaleway inventory](../../inventories/managed/scaleway) and cannot be setup by
+a self-managed inventory.
 
 #### Backup flow
 
