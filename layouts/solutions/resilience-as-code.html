@@ -22,7 +22,7 @@
         "label" "Start free" "labelShort" "Start free" "href" "/docs/control-plane/intro/installation/" "icon" "ri/flashlight-line"
       ) }}
       {{ partial "components/buttons/base-button.html" (dict
-        "label" "Book a demo" "labelShort" "Demo" "class" "book-a-demo-modal-open" "icon" "ri/calendar-event-line"
+        "label" "Book a demo" "labelShort" "Demo" "href" (partial "demo-url.html" .) "icon" "ri/calendar-event-line"
         "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
       ) }}
     </div>
@@ -211,7 +211,7 @@
         "label" "Start free" "labelShort" "Start free" "href" "/docs/control-plane/intro/installation/" "icon" "ri/flashlight-line"
       ) }}
       {{ partial "components/buttons/base-button.html" (dict
-        "label" "Book a demo" "labelShort" "Demo" "class" "book-a-demo-modal-open" "icon" "ri/calendar-event-line"
+        "label" "Book a demo" "labelShort" "Demo" "href" (partial "demo-url.html" .) "icon" "ri/calendar-event-line"
         "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
       ) }}
     </div>

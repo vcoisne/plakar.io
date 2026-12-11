@@ -39,7 +39,7 @@
           {{ partial "components/buttons/base-button.html" (dict
             "label" "Book a demo"
             "labelShort" "Demo"
-            "class" "book-a-demo-modal-open"
+            "href" (partial "demo-url.html" .)
             "bgColor" "bg-ui-white"
             "bgHoverColor" "bg-ui-neutral-50"
             "textColor" "text-ui-neutral-900"
@@ -878,7 +878,7 @@
       {{ partial "components/buttons/base-button.html" (dict
         "label" "Book a demo"
         "labelShort" "Demo"
-        "class" "book-a-demo-modal-open"
+        "href" (partial "demo-url.html" .)
         "bgColor" "bg-neutral-800"
         "bgHoverColor" "bg-neutral-700"
         "textColor" "text-neutral-50"

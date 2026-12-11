@@ -27,7 +27,7 @@
         {{ partial "components/buttons/base-button.html" (dict
           "label" "Book a demo"
           "labelShort" "Demo"
-          "class" "book-a-demo-modal-open"
+          "href" (partial "demo-url.html" .)
         ) }}
         <a href="#features" class="px-6 py-3 rounded-lg border border-ui-neutral-300 bg-ui-white text-ui-neutral-900 font-medium hover:bg-ui-neutral-50 transition-colors shadow-sm text-center">
           View Architecture
@@ -472,7 +472,7 @@
         {{ partial "components/buttons/base-button.html" (dict
           "label" "Book a demo"
           "labelShort" "Demo"
-          "class" "book-a-demo-modal-open"
+          "href" (partial "demo-url.html" .)
         ) }}
       </div>
     </div>

@@ -21,7 +21,7 @@
       {{ partial "components/buttons/base-button.html" (dict
         "label" "Book a demo"
         "labelShort" "Demo"
-        "class" "book-a-demo-modal-open"
+        "href" (partial "demo-url.html" .)
       ) }}
     </div>
   </div>
@@ -213,7 +213,7 @@
         {{ partial "components/buttons/base-button.html" (dict
           "label" "Book a demo"
           "labelShort" "Demo"
-          "class" "book-a-demo-modal-open"
+          "href" (partial "demo-url.html" .)
         ) }}
       </div>
     </div>
