@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const browser = { document: { addEventListener() {} }, URLSearchParams };
 vm.runInNewContext(source, browser);
-const { demoIsBot, demoSourcePage } = browser;
+const { demoIsBot, demoIsWorkEmail, demoSourcePage } = browser;
 
 test("source page is the path the Book a demo button passed", () => {
   assert.equal(demoSourcePage("?from=/solutions/aws/"), "/solutions/aws/");
@@ -54,4 +54,33 @@ test("markup or a link in a name is a bot", () => {
     demoIsBot({ ...person, last_name: "www.spam.example" }, 5000),
     true,
   );
+});
+
+test("a work address is offered a calendar slot", () => {
+  assert.equal(demoIsWorkEmail("jane.doe@example-corp.com"), true);
+  // Provider names match a whole label, not a prefix.
+  assert.equal(demoIsWorkEmail("jane@livestorm.co"), true);
+});
+
+test("personal and throwaway mailboxes are not", () => {
+  for (const email of [
+    "jane@gmail.com",
+    "Jane@GMAIL.com",
+    "jane@yahoo.fr",
+    "jane@outlook.de",
+    "jane@proton.me",
+    "bot+tag@fastmail.com",
+  ]) {
+    assert.equal(demoIsWorkEmail(email), false, email);
+  }
+});
+
+test("shared inboxes are not", () => {
+  for (const email of [
+    "contact@example-corp.com",
+    "Info@example-corp.com",
+    "hello@example-corp.com",
+  ]) {
+    assert.equal(demoIsWorkEmail(email), false, email);
+  }
 });
